@@ -1,0 +1,27 @@
+2026-04-20 14:24:38,490 - INFO - ============================================================
+2026-04-20 14:24:38,491 - INFO - DÉMARRAGE PIPELINE ETL MEXORA
+2026-04-20 14:24:38,491 - INFO - ============================================================
+2026-04-20 14:24:38,491 - INFO - --- PHASE EXTRACT ---
+2026-04-20 14:24:38,599 - INFO - [EXTRACT] Commandes : 20600 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\commandes_mexora.csv
+2026-04-20 14:24:38,603 - INFO - [EXTRACT] Produits : 100 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\produits_mexora.json
+2026-04-20 14:24:38,638 - INFO - [EXTRACT] Clients : 2050 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\clients_mexora.csv
+2026-04-20 14:24:38,644 - INFO - [EXTRACT] Régions : 6 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\regions_maroc.csv
+2026-04-20 14:24:38,645 - INFO - --- PHASE TRANSFORM ---
+2026-04-20 14:24:38,657 - INFO - [TRANSFORM] R1 doublons : 600 lignes supprimées
+2026-04-20 14:24:39,054 - INFO - [TRANSFORM] R2 dates : 0 dates invalides supprimées
+2026-04-20 14:24:39,103 - WARNING - [TRANSFORM] R4 statuts : 0 valeurs non reconnues -> 'inconnu'
+2026-04-20 14:24:39,142 - INFO - [TRANSFORM] R5 quantités : 393 lignes supprimées (quantité <= 0)
+2026-04-20 14:24:39,174 - INFO - [TRANSFORM] R6 prix : 371 commandes test supprimées
+2026-04-20 14:24:39,188 - INFO - [TRANSFORM] R7 livreurs : 1365 valeurs remplacées par -1
+2026-04-20 14:24:39,198 - INFO - [TRANSFORM] Commandes : 20600 -> 19236 lignes valides.
+2026-04-20 14:24:39,212 - INFO - [TRANSFORM] Clients R1 doublons : 56 supprimés
+2026-04-20 14:24:39,748 - INFO - --- PHASE LOAD ---
+2026-04-20 14:24:39,888 - INFO - Connexion à la base de données PostgreSQL réussie.
+2026-04-20 14:24:39,888 - INFO - Nettoyage des anciennes données (TRUNCATE) pour préserver la structure...
+2026-04-20 14:24:40,751 - INFO - [LOAD] dim_temps : 1826 lignes chargées
+2026-04-20 14:24:41,737 - INFO - [LOAD] dim_client : 1994 lignes chargées
+2026-04-20 14:24:41,777 - INFO - [LOAD] dim_produit : 100 lignes chargées
+2026-04-20 14:24:41,787 - INFO - [LOAD] dim_region : 6 lignes chargées
+2026-04-20 14:24:41,796 - INFO - [LOAD] dim_livreur : 10 lignes chargées
+2026-04-20 14:24:49,646 - INFO - [LOAD] fait_ventes : 18674 lignes chargées
+2026-04-20 14:24:49,646 - INFO - PIPELINE TERMINÉ AVEC SUCCÈS EN 11 SECONDES

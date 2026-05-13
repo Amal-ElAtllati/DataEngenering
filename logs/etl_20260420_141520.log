@@ -1,0 +1,115 @@
+2026-04-20 14:15:20,711 - INFO - ============================================================
+2026-04-20 14:15:20,712 - INFO - DÉMARRAGE PIPELINE ETL MEXORA
+2026-04-20 14:15:20,712 - INFO - ============================================================
+2026-04-20 14:15:20,712 - INFO - --- PHASE EXTRACT ---
+2026-04-20 14:15:20,777 - INFO - [EXTRACT] Commandes : 20600 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\commandes_mexora.csv
+2026-04-20 14:15:20,779 - INFO - [EXTRACT] Produits : 100 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\produits_mexora.json
+2026-04-20 14:15:20,797 - INFO - [EXTRACT] Clients : 2050 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\clients_mexora.csv
+2026-04-20 14:15:20,799 - INFO - [EXTRACT] Régions : 6 lignes extraites depuis C:\Users\PC\Desktop\data_eng\DataEngenering\data\regions_maroc.csv
+2026-04-20 14:15:20,800 - INFO - --- PHASE TRANSFORM ---
+2026-04-20 14:15:20,808 - INFO - [TRANSFORM] R1 doublons : 600 lignes supprimées
+2026-04-20 14:15:21,078 - INFO - [TRANSFORM] R2 dates : 0 dates invalides supprimées
+2026-04-20 14:15:21,108 - WARNING - [TRANSFORM] R4 statuts : 0 valeurs non reconnues -> 'inconnu'
+2026-04-20 14:15:21,128 - INFO - [TRANSFORM] R5 quantités : 393 lignes supprimées (quantité <= 0)
+2026-04-20 14:15:21,146 - INFO - [TRANSFORM] R6 prix : 371 commandes test supprimées
+2026-04-20 14:15:21,152 - INFO - [TRANSFORM] R7 livreurs : 1365 valeurs remplacées par -1
+2026-04-20 14:15:21,159 - INFO - [TRANSFORM] Commandes : 20600 -> 19236 lignes valides.
+2026-04-20 14:15:21,165 - INFO - [TRANSFORM] Clients R1 doublons : 56 supprimés
+2026-04-20 14:15:21,455 - INFO - --- PHASE LOAD ---
+2026-04-20 14:15:21,561 - INFO - Connexion à la base de données PostgreSQL réussie.
+2026-04-20 14:15:21,561 - INFO - Nettoyage des anciennes données (TRUNCATE) pour préserver la structure...
+2026-04-20 14:15:21,958 - INFO - [LOAD] dim_temps : 1461 lignes chargées
+2026-04-20 14:15:22,414 - INFO - [LOAD] dim_client : 1994 lignes chargées
+2026-04-20 14:15:22,452 - INFO - [LOAD] dim_produit : 100 lignes chargées
+2026-04-20 14:15:22,459 - INFO - [LOAD] dim_region : 6 lignes chargées
+2026-04-20 14:15:22,466 - INFO - [LOAD] dim_livreur : 10 lignes chargées
+2026-04-20 14:15:22,470 - ERROR - [LOAD] Erreur fait_ventes : A column with name 'id_produit' is already present in table 'fait_ventes'.
+2026-04-20 14:15:22,470 - ERROR - ERREUR LORS DE L'EXÉCUTION DU PIPELINE : A column with name 'id_produit' is already present in table 'fait_ventes'.
+Traceback (most recent call last):
+  File "C:\Users\PC\Desktop\data_eng\DataEngenering\mexora_etl\main.py", line 72, in run_pipeline
+    charger_faits(fait_ventes, engine)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\Desktop\data_eng\DataEngenering\mexora_etl\load\loader.py", line 30, in charger_faits
+    df.to_sql(
+    ~~~~~~~~~^
+        name='fait_ventes',
+        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        chunksize=5000
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\generic.py", line 3109, in to_sql
+    return sql.to_sql(
+           ~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<8 lines>...
+        method=method,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 844, in to_sql
+    return pandas_sql.to_sql(
+           ~~~~~~~~~~~~~~~~~^
+        frame,
+        ^^^^^^
+    ...<9 lines>...
+        **engine_kwargs,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 2020, in to_sql
+    table = self.prep_table(
+        frame=frame,
+    ...<5 lines>...
+        dtype=dtype,
+    )
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 1914, in prep_table
+    table = SQLTable(
+        name,
+    ...<6 lines>...
+        dtype=dtype,
+    )
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 960, in __init__
+    self.table = self._create_table_setup()
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 1287, in _create_table_setup
+    return Table(self.name, meta, *columns, schema=schema)
+  File "<string>", line 2, in __new__
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py", line 429, in __new__
+    return cls._new(*args, **kw)
+           ~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py", line 483, in _new
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py", line 479, in _new
+    table.__init__(name, metadata, *args, _no_init=False, **kw)  # type: ignore[misc] # noqa: E501
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py", line 873, in __init__
+    self._init_items(
+    ~~~~~~~~~~~~~~~~^
+        *args,
+        ^^^^^^
+    ...<3 lines>...
+        all_names={},
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py", line 233, in _init_items
+    spwd(self, **kw)
+    ~~~~^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\base.py", line 1421, in _set_parent_with_dispatch
+    self._set_parent(parent, **kw)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\sqlalchemy\sql\schema.py", line 2359, in _set_parent
+    raise exc.DuplicateColumnError(
+    ...<5 lines>...
+    )
+sqlalchemy.exc.DuplicateColumnError: A column with name 'id_produit' is already present in table 'fait_ventes'.
